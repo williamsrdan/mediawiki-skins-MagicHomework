@@ -1,7 +1,7 @@
 # mediawiki-skins-MagicHomework
 MediaWiki Skin themed somewhat to JK Rowling's Harry Potter
 
-# MagicHomework (MediaWiki 1.43 skin)
+# MagicHomework (MediaWiki 1.47 skin)
 
 A parchment-scroll skin: two floating glowing menus, a long continuous scroll on a floor with a rug,
 four colour themes (Red & Gold, Yellow & Black, Blue & Silver, Green & Silver) with a picker in the left menu,
