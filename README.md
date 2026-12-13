@@ -23,8 +23,13 @@ To go back, change `$wgDefaultSkin` to `'timeless'`. Visitors can also pick a sk
 ## Compatibility
 Works with MediaWiki 1.43 (LTS) through 1.47 (LTS). From 1.47 MediaWiki renamed the "namespaces" tab group to "associated-pages"; the skin accepts either.
 
+## Themes
+
 <img width="1429" height="680" alt="MagicHomework-redgold" src="https://github.com/user-attachments/assets/d896d627-4338-47c6-a3af-3fc7fa7587ff" />
+
 <img width="1429" height="680" alt="MagicHomework-greensilver" src="https://github.com/user-attachments/assets/f6f90ca5-0c08-4c27-8b6b-cb776d8bc462" />
+
 <img width="1429" height="680" alt="MagicHomework-bluesilver" src="https://github.com/user-attachments/assets/a659fae8-8202-4c73-9e4b-5669fd7dc901" />
+
 <img width="1429" height="680" alt="MagicHomework-yellowblack" src="https://github.com/user-attachments/assets/3024015c-6e41-4c99-b2bb-a73a9ff17531" />
 
