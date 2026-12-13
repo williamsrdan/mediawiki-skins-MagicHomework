@@ -22,5 +22,4 @@ and the User Preferences links at the bottom of the right menu. Based on the lay
 
 To go back, change `$wgDefaultSkin` to `'timeless'`. Visitors can also pick a skin in Preferences.
 
-Not yet tested on a live MediaWiki (the build sandbox could not install MediaWiki's dependencies); styling was tested
-in a browser against the skin's real markup. Please report anything odd on special pages or edit forms.
+
