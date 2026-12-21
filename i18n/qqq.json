@@ -1,0 +1,34 @@
+{
+	"@metadata": {
+		"authors": [
+			"Based on the Timeless skin by Isarra"
+		]
+	},
+	"skinname-magichomework": "{{optional}}\nName of the MagicHomework skin.",
+	"magichomework-desc": "{{desc|name=MagicHomework|url=https://hp.williamsrdan.com/}}",
+	"magichomework-anonymous": "Label for anonymous (not logged in) user menu\n{{Identical|Anonymous}}",
+	"magichomework-loggedinas": "Note for personal menu for logged in users noting their current username\n\nParameters:\n* $1 - username",
+	"magichomework-notloggedin": "Note for personal menu for anonymous users clarifying that they are not logged in\n{{Identical|Not logged in}}",
+	"magichomework-userpage": "User page/profile link label in the personal menu\n{{Identical|User page}}\nParameters:\n* $1 - username, used for GENDER",
+	"magichomework-talkpage": "Talk page link label in the personal menu.\nParameters:\n* $1 - username, used for GENDER",
+	"magichomework-pagelog": "Label for Special:Log link for the page. The page is singular.",
+	"magichomework-more": "Label for the more tools dropdown menu in the page actions toolbar\n{{Identical|More}}",
+	"magichomework-sitetools": "Label for general site tools menu in sidebar",
+	"magichomework-pageactions": "Label for some page actions",
+	"magichomework-userpagetools": "Label for actions associated with a user page.",
+	"magichomework-action-addsection": "Label for newsection link on talkpages",
+	"magichomework-view-view": "Label for the 'view' link action tab\n{{Identical|Read}}",
+	"magichomework-pagemisc": "Label for more tools\n{{Identical|More}}",
+	"magichomework-namespaces": "Label for page namespaces and watch tools\n{{Identical|Namespace}}",
+	"magichomework-pagetools": "Label for other page tools",
+	"magichomework-languages": "Label for the other languages dropdown\n{{Identical|Language}}",
+	"magichomework-projects": "Label for the other projects dropdown",
+	"magichomework-sitetitle": "{{ignore}}\nSite title for site banner",
+	"magichomework-view-history": "Text used on the history tab.\n\n{{Identical|History}}",
+	"magichomework-action-undelete": "It is tab label. It's really can be named ''nstab-undelete''. Parameters:\n* $1 - number of edits",
+	"magichomework-theme": "Heading of the colour theme picker in the left panel.",
+	"magichomework-theme-red": "Button label for the colour theme picker.",
+	"magichomework-theme-yellow": "Button label for the colour theme picker.",
+	"magichomework-theme-blue": "Button label for the colour theme picker.",
+	"magichomework-theme-green": "Button label for the colour theme picker."
+}

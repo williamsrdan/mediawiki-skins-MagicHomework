@@ -1,0 +1,144 @@
+/* Forms, buttons and the edit box. Kept plain so they stay easy to read and use. */
+@ink: #241509;
+
+#content {
+	input,
+	select,
+	textarea,
+	button {
+		font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+		font-size: 0.8em;
+		letter-spacing: 0;
+		text-shadow: none;
+		color: #1d1409;
+	}
+
+	input[ type='text' ],
+	input[ type='search' ],
+	input[ type='password' ],
+	input[ type='email' ],
+	input[ type='url' ],
+	input[ type='number' ],
+	input:not( [ type ] ),
+	select,
+	textarea {
+		padding: 5px 8px;
+		background: rgba( 255, 250, 235, 0.85 );
+		border: 1px solid rgba( 60, 35, 12, 0.55 );
+		border-radius: 3px;
+		box-shadow: inset 0 1px 3px rgba( 60, 35, 12, 0.2 );
+
+		&:focus {
+			outline: 2px solid rgba( 120, 60, 15, 0.55 );
+			outline-offset: 1px;
+		}
+	}
+
+	textarea {
+		width: 100%;
+		line-height: 1.4;
+	}
+
+	#wpTextbox1,
+	.mw-editfont-monospace {
+		font-family: 'Courier New', Courier, monospace;
+		font-size: 0.78em;
+		line-height: 1.45;
+	}
+
+	input[ type='submit' ],
+	input[ type='button' ],
+	button,
+	.mw-ui-button {
+		padding: 5px 14px;
+		background: linear-gradient( #f2dfaa, #d3b36a );
+		border: 1px solid rgba( 60, 35, 12, 0.65 );
+		border-radius: 3px;
+		cursor: pointer;
+		font-weight: 600;
+		box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.3 );
+
+		&:hover {
+			background: linear-gradient( #f9ebc2, #dcbf7c );
+		}
+
+		&:active {
+			background: #cdaa5f;
+		}
+
+		&:disabled {
+			opacity: 0.55;
+			cursor: default;
+		}
+	}
+
+	fieldset {
+		margin: 10px 0;
+		padding: 8px 12px;
+		border: 1px solid rgba( 60, 35, 12, 0.4 );
+		border-radius: 3px;
+	}
+
+	legend {
+		padding: 0 6px;
+		font-family: 'MH Caveat', cursive;
+		font-size: 1.4rem;
+		font-weight: 700;
+	}
+
+	label {
+		cursor: pointer;
+	}
+}
+
+.editOptions,
+.mw-editTools,
+.editButtons {
+	font-size: 1.05rem;
+}
+
+.mw-editform .mw-summary {
+	margin-top: 8px;
+}
+
+/* The edit page: the box and its control panel show the parchment through them */
+#editform,
+#editform .editOptions,
+#editform .editButtons,
+#editform .mw-editTools,
+#editform .mw-summary,
+#editform fieldset,
+#editform .oo-ui-fieldLayout,
+#editform .oo-ui-textInputWidget,
+#editform .oo-ui-textInputWidget input,
+#editform .oo-ui-textInputWidget textarea,
+#editform .oo-ui-checkboxInputWidget,
+#editform .wikiEditor-ui,
+#editform .wikiEditor-ui-toolbar,
+#editform .wikiEditor-ui-text,
+#editform .wikiEditor-ui-view,
+#editform .wikiEditor-ui-top,
+#editform .templatesUsed,
+#editform .mw-templatesUsedExplanation,
+#editform #wpTextbox1,
+#editform textarea,
+#editform input[ type='text' ] {
+	background: transparent;
+	background-color: transparent;
+	box-shadow: none;
+}
+
+#editform .editOptions,
+#editform .editButtons {
+	border-color: rgba( 60, 35, 12, 0.3 );
+}
+
+#editform textarea,
+#editform input[ type='text' ],
+#editform .oo-ui-textInputWidget input {
+	border-color: rgba( 60, 35, 12, 0.45 );
+}
+
+#editform .oo-ui-textInputWidget .oo-ui-inputWidget-input {
+	color: #1d1409;
+}

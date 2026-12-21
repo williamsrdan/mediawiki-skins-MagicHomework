@@ -1,0 +1,93 @@
+/*
+ * Colour themes. The visitor's choice is a class on <html> (mh-theme-red|yellow|blue|green),
+ * set by a tiny inline script in the head and kept in localStorage by main.js.
+ * No class means red & gold.
+ */
+
+// Flame colours and ambience (as custom properties so the rest of the CSS is theme-free)
+html {
+	--mh-core: #fff1c9;
+	--mh-c1: #ffb347;
+	--mh-c2: #ff6a1a;
+	--mh-c3: rgba( 220, 40, 10, 0.8 );
+	--mh-glow: rgba( 255, 150, 60, 0.2 );
+	--mh-dim: rgba( 0, 0, 0, 0.18 );
+}
+
+html.mh-theme-yellow {
+	--mh-core: #fffbd0;
+	--mh-c1: #ffe04a;
+	--mh-c2: #e8a800;
+	--mh-c3: rgba( 200, 110, 0, 0.8 );
+	--mh-glow: rgba( 255, 205, 90, 0.2 );
+	--mh-dim: rgba( 0, 0, 0, 0.1 );
+}
+
+html.mh-theme-blue {
+	--mh-core: #e6f8ff;
+	--mh-c1: #5fd0ff;
+	--mh-c2: #2f7bff;
+	--mh-c3: rgba( 120, 60, 255, 0.8 );
+	--mh-glow: rgba( 130, 170, 255, 0.2 );
+	--mh-dim: rgba( 0, 0, 10, 0.22 );
+}
+
+html.mh-theme-green {
+	--mh-core: #eaffd8;
+	--mh-c1: #7dff6a;
+	--mh-c2: #12b87a;
+	--mh-c3: rgba( 0, 130, 170, 0.8 );
+	--mh-glow: rgba( 90, 230, 170, 0.16 );
+	--mh-dim: rgba( 0, 0, 0, 0.05 );
+}
+
+// The pictures: floor, rug, rug border, fringe and the rod ends
+.mh-images( @t ) {
+	#mw-wrapper {
+		background-image: linear-gradient( var( --mh-dim ), var( --mh-dim ) ), url('images/tex/floor_@{t}.jpg');
+	}
+
+	.mh-rug {
+		background-image: url('images/tex/@{t}_field.jpg');
+	}
+
+	.mh-fringe {
+		background-image: url('images/tex/@{t}_fringe.png');
+	}
+
+	.mh-band-top {
+		background-image: url('images/tex/@{t}_band.jpg');
+	}
+
+	.mh-band-left {
+		background-image: url('images/tex/@{t}_bandv.jpg');
+	}
+
+	.mh-rod-l {
+		background-image: url('images/tex/rod_@{t}_l.png');
+	}
+
+	.mh-rod-r {
+		background-image: url('images/tex/rod_@{t}_r.png');
+	}
+}
+
+html {
+	.mh-images( red );
+}
+
+html.mh-theme-red {
+	.mh-images( red );
+}
+
+html.mh-theme-yellow {
+	.mh-images( yellow );
+}
+
+html.mh-theme-blue {
+	.mh-images( blue );
+}
+
+html.mh-theme-green {
+	.mh-images( green );
+}

@@ -1,0 +1,602 @@
+/* Page content, written in ink on the parchment */
+@ink: #241509;
+@ink-soft: rgba( 60, 35, 12, 0.45 );
+
+#content {
+	font-family: 'MH Caveat', 'Segoe Print', cursive;
+	font-size: 1.62rem;
+	line-height: 1.42;
+	letter-spacing: 0.2px;
+	color: @ink;
+	text-shadow: 0 0 1px rgba( 36, 21, 9, 0.55 );
+	overflow-wrap: break-word;
+}
+
+#bodyContent,
+.mw-body-content {
+	font-size: inherit;
+	line-height: inherit;
+}
+
+// Page title
+#firstHeading,
+.mw-first-heading {
+	margin: 0 0 6px;
+	padding: 0;
+	border: 0;
+	font-family: 'MH Caveat', cursive;
+	font-size: 3.5rem;
+	font-weight: 700;
+	line-height: 1;
+	color: @ink;
+	transform: rotate( -0.6deg );
+	transform-origin: left center;
+}
+
+#siteSub {
+	display: none;
+}
+
+#contentSub,
+.mw-body-content #contentSub {
+	margin: 0 0 14px;
+	font-size: 1.15rem;
+	opacity: 0.88;
+}
+
+// Section headings: a wavy pen underline
+#bodyContent h1,
+#bodyContent h2,
+#bodyContent h3,
+#bodyContent h4,
+#bodyContent h5,
+#bodyContent h6,
+.mw-heading {
+	font-family: 'MH Caveat', cursive;
+	font-weight: 700;
+	color: @ink;
+	border: 0;
+	line-height: 1.1;
+}
+
+#bodyContent h2,
+.mw-heading2 {
+	margin: 30px 0 10px;
+	padding-bottom: 10px;
+	font-size: 2.3rem;
+	transform: rotate( -0.4deg );
+	transform-origin: left center;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4Q6 0 12 4T24 4' stroke='%233c230c' stroke-opacity='.55' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left bottom;
+}
+
+#bodyContent h3 {
+	margin: 22px 0 6px;
+	font-size: 1.9rem;
+}
+
+#bodyContent h4,
+#bodyContent h5,
+#bodyContent h6 {
+	margin: 16px 0 4px;
+	font-size: 1.6rem;
+}
+
+.mw-heading h2,
+.mw-heading h3,
+.mw-heading h4 {
+	margin: 0;
+	padding: 0;
+	background: none;
+	transform: none;
+}
+
+.mw-heading2 {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+#bodyContent p {
+	margin: 0 0 12px;
+}
+
+#bodyContent p:nth-of-type( odd ) {
+	transform: rotate( -0.25deg );
+}
+
+#bodyContent p:nth-of-type( even ) {
+	transform: rotate( 0.22deg );
+}
+
+// Links: ink-blue / rust, not the default web blue
+#content a {
+	color: #5a1d0e;
+	text-decoration: underline;
+	text-decoration-color: rgba( 90, 29, 14, 0.4 );
+	text-underline-offset: 2px;
+
+	&:visited {
+		color: #3b2352;
+	}
+
+	&:hover,
+	&:focus {
+		color: #a2230c;
+		text-decoration-color: currentcolor;
+	}
+
+	&.new,
+	&.new:visited {
+		color: #a2230c;
+	}
+
+	&.external {
+		color: #1d3b52;
+	}
+}
+
+/* ---------- Ink-drop bullets (every bulleted list, category lists included) ---------- */
+// Three slightly different blots so a list never looks stamped
+@drop-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 3.2c3.6-.3 6.6 2.3 6.5 5.9-.1 3.6-3 6.4-6.4 6.2C6.3 15.1 3.4 12.4 3.6 8.9 3.8 5.7 6.4 3.4 10 3.2z' fill='%23231208'/%3E%3Ccircle cx='17.3' cy='4.3' r='1.1' fill='%23231208'/%3E%3Cellipse cx='8' cy='7.4' rx='1.6' ry='1' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E");
+@drop-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M11 2.6c1.8 3 5.2 5.4 4.6 9.2-.5 3.4-3.6 5.4-6.6 4.8-3.2-.7-5-3.6-4.2-6.7C5.6 6.7 9 5.5 11 2.6z' fill='%23231208'/%3E%3Cellipse cx='8.6' cy='10' rx='1.5' ry='1' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E");
+@drop-c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M9 4c3.4-.7 7 1.6 7.3 5.2.3 3.4-2.4 6.4-5.8 6.3-3.5-.1-6.4-2.8-6.2-6.2C4.4 6.6 6 4.5 9 4z' fill='%23231208'/%3E%3Ccircle cx='3' cy='16.2' r='1.2' fill='%23231208'/%3E%3Cellipse cx='8' cy='8' rx='1.6' ry='1' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E");
+// A drop with a short drip running down: used for an opened category
+@drop-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2.6c3.2-.2 5.8 2 5.7 5.1-.1 2.2-1.4 3.6-2.6 4.3l-.2 5.6c0 .8-1.1 1.3-1.7.6-.6-.6-.4-1.5-.4-2.3v-3.4C6.6 11.9 4.3 10 4.4 7.6 4.6 4.6 7 2.8 10 2.6z' fill='%23231208'/%3E%3Cellipse cx='8.2' cy='6.2' rx='1.5' ry='1' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E");
+
+.mh-drop( @img, @size: 0.8em ) {
+	content: '';
+	position: absolute;
+	left: -1.4em;
+	top: 0.4em;
+	width: @size;
+	height: @size;
+	background: @img center ~"/" contain no-repeat;
+}
+
+#bodyContent ul,
+#catlinks ul,
+.mw-category {
+	list-style: none;
+}
+
+
+#bodyContent ul {
+	margin: 0 0 14px;
+	padding-left: 1.7em;
+}
+
+#bodyContent ul > li,
+.mw-category li {
+	position: relative;
+}
+
+#bodyContent ul > li::before,
+.mw-category li::before {
+	.mh-drop( @drop-a );
+}
+
+#bodyContent ul > li:nth-child( 3n + 2 )::before,
+.mw-category li:nth-child( 3n + 2 )::before {
+	.mh-drop( @drop-b );
+	transform: rotate( 18deg );
+}
+
+#bodyContent ul > li:nth-child( 3n )::before,
+.mw-category li:nth-child( 3n )::before {
+	.mh-drop( @drop-c );
+	transform: rotate( -12deg );
+}
+
+// Lists inside lists: smaller drops
+#bodyContent ul ul > li::before {
+	.mh-drop( @drop-b, 0.62em );
+	top: 0.48em;
+}
+
+#bodyContent ul ul > li:nth-child( even )::before {
+	.mh-drop( @drop-a, 0.62em );
+	top: 0.48em;
+}
+
+// Category lists at the foot of a page: a drop in front of each name instead of a divider
+#content #catlinks ul {
+	display: inline;
+	margin: 0;
+	padding: 0;
+}
+
+#content #catlinks li {
+	position: relative;
+	display: inline-block;
+	margin: 0 0.5em 0 0;
+	padding: 0 0.3em 0 1.15em;
+	border: 0;
+	line-height: 1.25;
+}
+
+#content #catlinks li::before {
+	.mh-drop( @drop-a, 0.7em );
+	left: 0.15em;
+	top: 0.3em;
+}
+
+#content #catlinks li:nth-child( even )::before {
+	.mh-drop( @drop-b, 0.7em );
+	left: 0.15em;
+	top: 0.3em;
+	transform: rotate( 14deg );
+}
+
+// Category trees (the CategoryTree extension draws its toggles as CSS triangle icons on
+// <a class="CategoryTreeToggle" aria-expanded>); replace them with ink drops:
+// a round drop when closed, a dripping drop when opened, a small one when empty.
+#content .CategoryTreeToggle,
+#content .CategoryTreeToggle:visited,
+#content .CategoryTreeToggle:hover,
+#content .CategoryTreeEmptyBullet {
+	display: inline-block;
+	box-sizing: border-box;
+	width: 20px;
+	height: 18px;
+	min-width: 0;
+	min-height: 0;
+	margin: 0 2px 0 0;
+	padding: 0;
+	overflow: hidden;
+	vertical-align: -3px;
+	font-size: 0;
+	line-height: 0;
+	text-indent: 0;
+	color: transparent;
+	text-decoration: none;
+	-webkit-mask: none;
+	mask: none;
+	background: transparent @drop-a center ~"/" 15px 15px no-repeat;
+	transform: none;
+	transition: none;
+	cursor: pointer;
+}
+
+#content .CategoryTreeToggle[ aria-expanded='true' ],
+#content .CategoryTreeToggle[ aria-expanded='true' ]:visited {
+	background-image: @drop-open;
+	background-size: 19px 19px;
+}
+
+#content .CategoryTreeEmptyBullet {
+	cursor: default;
+	background-image: @drop-c;
+	background-size: 10px 10px;
+}
+
+#content .CategoryTreeToggle::before,
+#content .CategoryTreeToggle::after,
+#content .CategoryTreeEmptyBullet::before,
+#content .CategoryTreeEmptyBullet::after {
+	content: none;
+}
+
+// A list item that only wraps a category tree doesn't need a drop of its own
+#bodyContent li:has( > .CategoryTreeSection )::before,
+#bodyContent li:has( > .CategoryTreeItem )::before {
+	display: none;
+}
+
+.CategoryTreeChildren,
+.CategoryTreeSection .CategoryTreeChildren {
+	margin-left: 0.8em;
+}
+
+.CategoryTreeItem {
+	line-height: 1.5;
+}
+
+#bodyContent ol {
+	margin: 0 0 14px;
+	padding-left: 2em;
+}
+
+#bodyContent li {
+	margin-bottom: 2px;
+}
+
+#bodyContent dl {
+	margin: 0 0 12px;
+}
+
+#bodyContent dt {
+	font-weight: 700;
+}
+
+#bodyContent dd {
+	margin-left: 1.4em;
+}
+
+#bodyContent blockquote {
+	margin: 10px 0 14px 1em;
+	padding: 4px 0 4px 1em;
+	border-left: 3px solid @ink-soft;
+	font-style: italic;
+}
+
+#bodyContent hr {
+	height: 8px;
+	margin: 18px 0;
+	border: 0;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4Q6 0 12 4T24 4' stroke='%233c230c' stroke-opacity='.55' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x;
+}
+
+#bodyContent pre,
+#bodyContent code,
+#bodyContent .mw-code,
+#bodyContent kbd,
+#bodyContent samp {
+	font-family: 'Courier New', Courier, monospace;
+	font-size: 0.82em;
+	letter-spacing: 0;
+	text-shadow: none;
+	color: #2a1a0c;
+	background: rgba( 90, 55, 15, 0.12 );
+	border: 1px solid rgba( 90, 55, 15, 0.25 );
+	border-radius: 3px;
+}
+
+#bodyContent pre {
+	padding: 8px 10px;
+	overflow: auto;
+}
+
+#bodyContent code {
+	padding: 0 3px;
+}
+
+// Tables
+#bodyContent table {
+	border-collapse: collapse;
+	color: @ink;
+}
+
+#bodyContent table.wikitable,
+#bodyContent table.mw-datatable {
+	width: auto;
+	max-width: 100%;
+	margin: 8px 0 14px;
+	background: transparent;
+	border: 0;
+
+	> tr > th,
+	> tr > td,
+	> * > tr > th,
+	> * > tr > td {
+		padding: 3px 10px;
+		border: 0;
+		border-bottom: 1.5px solid @ink-soft;
+		background: transparent;
+		text-align: left;
+	}
+
+	> tr > th,
+	> * > tr > th {
+		font-weight: 700;
+		border-bottom-width: 2.5px;
+	}
+}
+
+#bodyContent .infobox,
+#bodyContent .thumbinner,
+#bodyContent .toc,
+#bodyContent .mw-warning-with-logexcerpt,
+#bodyContent .navbox {
+	background: rgba( 255, 245, 215, 0.35 );
+	border: 1px solid @ink-soft;
+	color: @ink;
+}
+
+// Images
+#bodyContent .thumb {
+	margin-bottom: 10px;
+}
+
+#bodyContent .thumbinner {
+	padding: 4px;
+	font-size: 1.1rem;
+	line-height: 1.2;
+	border-radius: 3px;
+}
+
+#bodyContent .thumbimage {
+	border: 1px solid rgba( 60, 35, 12, 0.35 );
+}
+
+#bodyContent img {
+	max-width: 100%;
+	height: auto;
+}
+
+// Contents box
+#toc,
+.toc,
+.mw-toc,
+#mw-panel-toc {
+	display: table;
+	padding: 8px 16px 8px 12px;
+	margin: 6px 0 16px;
+	font-size: 1.2rem;
+	line-height: 1.2;
+
+	h2,
+	.toctitle h2,
+	#mw-toc-heading {
+		margin: 0 0 4px;
+		padding: 0;
+		font-size: 1.5rem;
+		background: none;
+		transform: none;
+	}
+
+	ul {
+		margin: 0;
+		padding-left: 1em;
+		list-style: none;
+	}
+}
+
+// Edit links, category list, notices
+.mw-editsection,
+.mw-editsection-like {
+	font-size: 1.05rem;
+	font-weight: 400;
+	color: @ink;
+	text-shadow: none;
+}
+
+.mw-editsection a {
+	color: #5a1d0e;
+}
+
+#catlinks,
+.catlinks {
+	margin: 18px 0 0;
+	padding: 6px 0 0;
+	border: 0;
+	border-top: 1.5px solid @ink-soft;
+	background: transparent;
+	font-size: 1.15rem;
+}
+
+.mw-message-box,
+.mw-message-box-info,
+.mw-message-box-warning,
+.mw-message-box-error,
+.mw-message-box-success,
+.cdx-message {
+	margin: 10px 0;
+	padding: 8px 12px;
+	background: rgba( 255, 245, 215, 0.45 );
+	border: 1px solid @ink-soft;
+	border-left-width: 5px;
+	border-radius: 2px;
+	color: @ink;
+	font-size: 1.2rem;
+}
+
+.mw-message-box-error {
+	border-left-color: #a2230c;
+}
+
+.mw-message-box-warning {
+	border-left-color: #b9770e;
+}
+
+.mw-message-box-success {
+	border-left-color: #2d6a3a;
+}
+
+#siteNotice {
+	margin-bottom: 14px;
+}
+
+.mw-indicators {
+	float: right;
+	line-height: 1.6;
+	font-size: 1rem;
+}
+
+// The page's own tabs (Page / Discussion / Read / Edit / History) written as pen lettering
+#mw-page-header-links {
+	margin: 0 0 14px;
+	font-size: 1.15rem;
+
+	.mw-portlet {
+		display: inline-block;
+		margin: 0 14px 0 0;
+		vertical-align: top;
+	}
+
+	h3,
+	.vector-menu-heading {
+		display: none;
+	}
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2px 14px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		margin: 0;
+		padding: 0;
+	}
+
+	li.selected a,
+	li.selected span {
+		font-weight: 700;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+	}
+}
+
+// Footer, written small at the foot of the page
+#mw-footer-container,
+.mw-footer-container {
+	clear: both;
+	margin-top: 22px;
+	padding-top: 10px;
+	border-top: 1.5px solid @ink-soft;
+	font-size: 1.05rem;
+	line-height: 1.25;
+	color: @ink;
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	#footer-places li,
+	#footer-info li {
+		display: inline-block;
+		margin: 0 12px 0 0;
+	}
+
+	#footer-icons {
+		margin-top: 8px;
+	}
+
+	#footer-icons li {
+		display: inline-block;
+		margin-right: 8px;
+	}
+}
+
+// Special pages, history, diffs: keep tables and lists readable
+.mw-changeslist,
+.mw-contributions-list,
+#pagehistory {
+	li {
+		list-style: none;
+	}
+}
+
+table.diff {
+	background: rgba( 255, 245, 215, 0.35 );
+	font-size: 1.05rem;
+}
+
+.diff-addedline,
+.diff-deletedline,
+.diff-context {
+	font-family: inherit;
+}
+
+.diff-addedline .diffchange {
+	background: rgba( 90, 160, 80, 0.35 );
+}
+
+.diff-deletedline .diffchange {
+	background: rgba( 190, 80, 60, 0.35 );
+}

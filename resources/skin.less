@@ -1,0 +1,728 @@
+/*
+ * MagicHomework: layout, floor, rug, props, scroll, rolls, rods and the floating panels.
+ * Colours that change per theme are custom properties set in themes.less.
+ */
+@ink: #241509;
+@panel-w: clamp( 190px, 18vw, 244px );
+
+html {
+	scroll-padding-top: 20px;
+}
+
+body {
+	margin: 0;
+	background: #2a1a0e;
+	color: @ink;
+	font-family: 'MH Caveat', 'Segoe Print', cursive;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+.mh-js-only {
+	display: none;
+}
+
+.client-js .mh-js-only {
+	display: block;
+}
+
+/* ---------- The floor ---------- */
+#mw-wrapper {
+	position: relative;
+	min-height: 100vh;
+	padding: 48px 0 110px;
+	overflow: hidden;
+	background-color: #2a1a0e;
+	background-repeat: repeat;
+	background-size: auto, 768px auto;
+}
+
+// Vignette, lamp glow and a little window light, fixed over the whole viewport
+#mw-wrapper::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 4;
+	pointer-events: none;
+	background:
+		radial-gradient( ellipse 55% 45% at 50% 36%, var( --mh-glow ), transparent 72% ),
+		linear-gradient( 115deg, transparent 30%, rgba( 255, 255, 255, 0.05 ) 38%, transparent 46%, transparent 62%, rgba( 255, 255, 255, 0.04 ) 68%, transparent 74% ),
+		radial-gradient( ellipse at 50% 40%, transparent 30%, rgba( 0, 0, 0, 0.66 ) 100% );
+}
+
+html.mh-theme-green #mw-wrapper::after {
+	background:
+		radial-gradient( ellipse 55% 45% at 50% 36%, var( --mh-glow ), transparent 72% ),
+		linear-gradient( 115deg, transparent 22%, rgba( 190, 255, 230, 0.13 ) 30%, transparent 38%, transparent 56%, rgba( 190, 255, 230, 0.1 ) 64%, transparent 72% ),
+		radial-gradient( ellipse at 50% 40%, transparent 30%, rgba( 0, 0, 0, 0.66 ) 100% );
+}
+
+#mh-decor {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 0;
+}
+
+/* ---------- The rug: one corner of a huge woven rug, tilted ---------- */
+.mh-rug {
+	position: absolute;
+	z-index: 0;
+	left: 6%;
+	top: 640px;
+	width: 3400px;
+	height: 3400px;
+	transform-origin: 0 0;
+	transform: rotate( -17deg );
+	background-position: 0 0;
+	background-size: 512px 512px;
+	background-repeat: repeat;
+	box-shadow: 0 14px 34px rgba( 0, 0, 0, 0.7 );
+}
+
+.mh-rug::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient( ellipse 22% 8% at 36% 18%, rgba( 0, 0, 0, 0.28 ), transparent ),
+		radial-gradient( ellipse 18% 10% at 62% 34%, rgba( 255, 235, 200, 0.1 ), transparent ),
+		radial-gradient( ellipse 30% 12% at 28% 46%, rgba( 0, 0, 0, 0.22 ), transparent ),
+		linear-gradient( 115deg, rgba( 0, 0, 0, 0.3 ), transparent 40% );
+}
+
+.mh-fringe {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: -100px;
+	height: 110px;
+	background-size: 256px 110px;
+	background-repeat: repeat-x;
+	filter: drop-shadow( 0 4px 3px rgba( 0, 0, 0, 0.55 ) );
+}
+
+.mh-band-top {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 128px;
+	background-size: 512px 128px;
+	background-repeat: repeat-x;
+	box-shadow: 0 4px 7px rgba( 0, 0, 0, 0.45 );
+}
+
+.mh-band-left {
+	position: absolute;
+	left: 0;
+	top: 128px;
+	bottom: 0;
+	width: 128px;
+	background-size: 128px 512px;
+	background-repeat: repeat-y;
+	box-shadow: 4px 0 7px rgba( 0, 0, 0, 0.45 );
+}
+
+/* ---------- Things lying on the floor ---------- */
+.mh-prop {
+	position: absolute;
+	z-index: 1;
+	display: block;
+}
+
+.mh-ball {
+	width: 70px;
+	height: 70px;
+	background: url(images/tex/ball.png) center ~"/" 100% 100% no-repeat;
+	filter: drop-shadow( 4px 6px 5px rgba( 0, 0, 0, 0.65 ) );
+}
+
+.mh-ball.b1 {
+	left: 12%;
+	top: 300px;
+}
+
+.mh-ball.b2 {
+	left: 17%;
+	top: 365px;
+	transform: scale( 0.8 ) rotate( 40deg );
+}
+
+.mh-ball.b3 {
+	right: 11%;
+	top: 880px;
+}
+
+.mh-spill {
+	left: 7%;
+	top: 520px;
+	width: 200px;
+	height: 150px;
+	border-radius: 50%;
+	transform: rotate( 20deg );
+	background: radial-gradient( ellipse, #0b0614 0 45%, rgba( 14, 8, 28, 0.7 ) 62%, transparent 72% );
+	filter: url(#mh-rough);
+	opacity: 0.7;
+}
+
+.mh-slip {
+	width: 170px;
+	height: 110px;
+	background: url(images/parchment.jpg) 0 0 ~"/" 384px auto, #d3b982;
+	box-shadow: inset 0 0 20px rgba( 110, 70, 20, 0.5 );
+	filter: url(#mh-rough-sm) drop-shadow( 3px 5px 5px rgba( 0, 0, 0, 0.55 ) );
+}
+
+.mh-slip::before {
+	content: '';
+	position: absolute;
+	left: 14px;
+	right: 20px;
+	top: 22px;
+	height: 2px;
+	background: rgba( 40, 25, 12, 0.55 );
+	box-shadow: 0 18px 0 rgba( 40, 25, 12, 0.45 ), 0 36px 0 rgba( 40, 25, 12, 0.4 ), 0 54px 0 rgba( 40, 25, 12, 0.45 );
+}
+
+.mh-slip.s1 {
+	right: 8%;
+	top: 410px;
+	transform: rotate( 14deg );
+}
+
+.mh-slip.s2 {
+	left: 6%;
+	top: 1020px;
+	transform: rotate( -24deg );
+}
+
+.mh-quill {
+	right: 12%;
+	top: 1130px;
+	width: 190px;
+	height: 50px;
+	transform: rotate( -32deg );
+	background: url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='50' viewBox='0 0 190 50'%3E%3Cpath d='M4 30C60 6 120 4 186 20 130 14 70 26 4 30Z' fill='%23e9e2cf'/%3E%3Cpath d='M4 30C60 18 120 10 186 20' stroke='%238d8570' stroke-width='1.5' fill='none'/%3E%3Cpath d='M4 30-2 33 8 31Z' fill='%23222'/%3E%3C/svg%3E" ) no-repeat;
+	filter: drop-shadow( 3px 5px 4px rgba( 0, 0, 0, 0.6 ) );
+}
+
+/* ---------- The scroll ---------- */
+#mw-content-container {
+	position: relative;
+	z-index: 2;
+	width: clamp( 440px, calc( 100vw - 2 * clamp( 190px, 18vw, 244px ) - 190px ), 980px );
+	margin: 0 auto;
+	filter: drop-shadow( 0 16px 18px rgba( 0, 0, 0, 0.65 ) );
+}
+
+.mh-roll {
+	position: relative;
+	height: 108px;
+	z-index: 3;
+}
+
+.mh-roll-body {
+	position: absolute;
+	inset: 0;
+	border-radius: 8px ~"/" 16px;
+	background:
+		linear-gradient( 180deg, rgba( 30, 12, 0, 0.78 ) 0, rgba( 30, 12, 0, 0.22 ) 13%, rgba( 255, 238, 190, 0.46 ) 36%, rgba( 255, 240, 200, 0.22 ) 52%, rgba( 30, 12, 0, 0.18 ) 74%, rgba( 30, 12, 0, 0.82 ) 100% ),
+		url(images/parchment.jpg) 0 0 ~"/" 384px auto,
+		#c9a86a;
+	box-shadow: 0 12px 18px rgba( 0, 0, 0, 0.5 );
+	filter: url(#mh-rough-sm);
+}
+
+.mh-roll-bottom .mh-roll-body {
+	background:
+		linear-gradient( 0deg, rgba( 30, 12, 0, 0.78 ) 0, rgba( 30, 12, 0, 0.22 ) 13%, rgba( 255, 238, 190, 0.46 ) 36%, rgba( 255, 240, 200, 0.22 ) 52%, rgba( 30, 12, 0, 0.18 ) 74%, rgba( 30, 12, 0, 0.82 ) 100% ),
+		url(images/parchment.jpg) 0 0 ~"/" 384px auto,
+		#c9a86a;
+	box-shadow: 0 -8px 16px rgba( 0, 0, 0, 0.45 ), 0 10px 16px rgba( 0, 0, 0, 0.4 );
+}
+
+// The spiral end face of the roll, on the right
+.mh-roll::after {
+	content: '';
+	position: absolute;
+	top: 2px;
+	right: -6px;
+	width: 20px;
+	height: 104px;
+	border-radius: 50%;
+	background: repeating-radial-gradient( ellipse 40% 50% at 55% 50%, #4d3010 0 1px, #d0b277 1px 3px, #a98046 3px 5px );
+	box-shadow: inset 0 0 10px rgba( 0, 0, 0, 0.65 );
+}
+
+.mh-rod {
+	position: absolute;
+	top: 50%;
+	width: 88px;
+	height: 72px;
+	margin-top: -36px;
+	z-index: 5;
+	pointer-events: none;
+	background-position: center;
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+	filter: drop-shadow( 3px 7px 5px rgba( 0, 0, 0, 0.6 ) );
+}
+
+// The left rod comes out from behind the roll...
+.mh-rod-l {
+	left: -80px;
+	z-index: -1;
+}
+
+// ...the right one from the visible end face
+.mh-rod-r {
+	right: -80px;
+}
+
+// The sheet itself, tucked between the two rolls
+#mw-content-block {
+	position: relative;
+	z-index: 1;
+	margin: -48px 0;
+	padding: 108px 66px 116px;
+	background:
+		radial-gradient( ellipse 30% 3% at 22% 12%, rgba( 110, 60, 15, 0.3 ), transparent ),
+		radial-gradient( ellipse 18% 2.5% at 80% 38%, rgba( 110, 60, 15, 0.28 ), transparent ),
+		radial-gradient( circle 70px at 72% 71%, rgba( 60, 30, 8, 0.24 ), transparent ),
+		radial-gradient( ellipse 40% 3% at 35% 90%, rgba( 110, 60, 15, 0.28 ), transparent ),
+		linear-gradient( 90deg, rgba( 80, 45, 10, 0.6 ), transparent 10%, transparent 90%, rgba( 80, 45, 10, 0.6 ) ),
+		url(images/parchment.jpg) 0 0 ~"/" 768px auto,
+		#d9c08a;
+	box-shadow: inset 0 0 52px rgba( 100, 55, 10, 0.8 );
+	// Torn left and right edges
+	-webkit-mask-image: url(images/edge-l.png), url(images/edge-r.png), linear-gradient( #000, #000 );
+	mask-image: url(images/edge-l.png), url(images/edge-r.png), linear-gradient( #000, #000 );
+	-webkit-mask-position: left top, right top, 30px 0;
+	mask-position: left top, right top, 30px 0;
+	-webkit-mask-size: 32px 1024px, 32px 1024px, calc( 100% - 60px ) 100%;
+	mask-size: 32px 1024px, 32px 1024px, calc( 100% - 60px ) 100%;
+	-webkit-mask-repeat: repeat-y, repeat-y, no-repeat;
+	mask-repeat: repeat-y, repeat-y, no-repeat;
+}
+
+#mw-content-wrapper {
+	position: relative;
+}
+
+/* ---------- Floating panels: outlined, hollow, glowing lettering ---------- */
+.mh-panel {
+	position: fixed;
+	top: 26px;
+	z-index: 6;
+	width: @panel-w;
+	max-height: calc( 100vh - 52px );
+	overflow-y: auto;
+	scrollbar-width: none;
+	padding: 18px 10px;
+	text-align: center;
+	font-family: 'MH Fondamento', 'Palatino Linotype', serif;
+	color: transparent;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+#mw-site-navigation {
+	left: ~"max( 12px, env( safe-area-inset-left, 0px ) )";
+}
+
+#mw-related-navigation {
+	right: ~"max( 12px, env( safe-area-inset-right, 0px ) )";
+}
+
+.mh-panel ul,
+.mh-panel ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.mh-panel li {
+	margin: 0;
+	padding: 0;
+}
+
+.mh-panel .mw-portlet {
+	margin: 0 0 6px;
+}
+
+// Each chunk's own <h2> only repeats the glowing <h3> inside it, so keep it for screen readers only
+.mh-panel .sidebar-chunk > h2 {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset( 50% );
+}
+
+.mh-panel h3,
+.mh-panel .mw-portlet > h3 {
+	margin: 16px 0 5px;
+	padding: 0;
+	border: 0;
+	font-family: 'MH Cinzel', Georgia, serif;
+	font-size: 1.2rem;
+	font-weight: 700;
+	letter-spacing: 0.6px;
+	line-height: 1.25;
+	color: transparent;
+	background: none;
+}
+
+.mh-panel > :first-child h3 {
+	margin-top: 0;
+}
+
+.mh-panel a,
+.mh-panel .mh-theme-btn {
+	display: block;
+	padding: 3px 0;
+	font-family: 'MH Fondamento', 'Palatino Linotype', serif;
+	font-size: 1.22rem;
+	font-style: italic;
+	text-decoration: none;
+	color: transparent;
+}
+
+.mh-panel a,
+.mh-panel h3 {
+	-webkit-text-stroke: 1.15px var( --mh-core );
+	filter:
+		drop-shadow( 0 0 1.5px var( --mh-c1 ) )
+		drop-shadow( 0 0 5px var( --mh-c2 ) )
+		drop-shadow( 0 0 13px var( --mh-c3 ) )
+		drop-shadow( 0 0 7px rgba( 0, 0, 0, 0.8 ) );
+}
+
+.mh-panel a:hover,
+.mh-panel a:focus-visible {
+	-webkit-text-stroke-color: #fff;
+	outline: none;
+	filter:
+		drop-shadow( 0 0 2px var( --mh-c1 ) )
+		drop-shadow( 0 0 7px var( --mh-c2 ) )
+		drop-shadow( 0 0 18px var( --mh-c3 ) );
+}
+
+.mh-panel a.new,
+.mh-panel a.new:visited {
+	opacity: 0.75;
+}
+
+// The wiki's name at the top of the left panel
+#p-logo {
+	margin: 0 0 6px;
+
+	a {
+		display: block;
+		min-height: 40px;
+		font-family: 'MH Cinzel', Georgia, serif;
+		font-size: 1.35rem;
+		line-height: 1.2;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+		filter: drop-shadow( 0 0 6px var( --mh-c2 ) );
+	}
+}
+
+// Search: one glowing line, no box
+#p-search {
+	margin: 4px 0 8px;
+
+	h3 {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset( 50% );
+	}
+
+	form,
+	#simpleSearch,
+	#searchInput-container {
+		position: relative;
+		display: block;
+		margin: 0;
+		padding: 0;
+	}
+
+	input[ type='search' ],
+	#searchInput {
+		display: block;
+		width: 100%;
+		padding: 5px 30px 5px 6px;
+		border: 0;
+		border-bottom: 1.5px solid var( --mh-c1 );
+		border-radius: 0;
+		background: rgba( 0, 0, 0, 0.3 );
+		box-shadow: 0 6px 10px -6px var( --mh-c2 );
+		color: var( --mh-core );
+		font-family: 'MH Fondamento', serif;
+		font-style: italic;
+		font-size: 1.1rem;
+		text-align: center;
+		-webkit-appearance: none;
+		appearance: none;
+
+		&::placeholder {
+			color: var( --mh-core );
+			opacity: 0.75;
+		}
+
+		&:focus {
+			outline: none;
+			box-shadow: 0 6px 14px -4px var( --mh-c2 );
+		}
+	}
+
+	.searchButton,
+	#searchButton,
+	#mw-searchButton {
+		position: absolute;
+		top: 50%;
+		right: 2px;
+		width: 26px;
+		height: 26px;
+		margin-top: -13px;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var( --mh-core );
+		cursor: pointer;
+		font-size: 0;
+		-webkit-text-stroke: 0;
+		filter: none;
+
+		&::before {
+			content: '\2726';
+			font-size: 1.1rem;
+			line-height: 26px;
+			text-shadow: 0 0 6px var( --mh-c2 );
+		}
+	}
+}
+
+// The colour picker
+#p-mh-theme .mw-portlet-body {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.mh-panel .mh-theme-btn {
+	display: inline-block;
+	width: auto;
+	margin: 0;
+	padding: 2px 11px;
+	border: 1px solid var( --mh-c1 );
+	border-radius: 14px;
+	background: rgba( 0, 0, 0, 0.35 );
+	cursor: pointer;
+	font-size: 0.95rem;
+	font-style: normal;
+	color: var( --mh-core );
+	-webkit-text-stroke: 0;
+	filter: none;
+
+	&:hover,
+	&:focus-visible {
+		outline: none;
+		box-shadow: 0 0 10px var( --mh-c2 );
+	}
+
+	&[ aria-pressed='true' ] {
+		background: rgba( 0, 0, 0, 0.6 );
+		box-shadow: 0 0 10px var( --mh-c2 );
+		color: #fff;
+	}
+}
+
+// Personal tools sit at the bottom of the right panel
+#user-tools {
+	margin-top: 8px;
+	padding-top: 6px;
+
+	#personal-extra ul {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+}
+
+// Anything the panels hold that isn't a plain link list
+.mh-panel .after-portlet,
+.mh-panel .mw-portlet-body > div {
+	color: var( --mh-core );
+}
+
+/* ---------- Narrower screens: the panels stop floating and stack above the scroll ---------- */
+@media ( max-width: 1300px ) {
+	#mw-content-block {
+		padding-left: 44px;
+		padding-right: 44px;
+	}
+}
+
+@media ( max-width: 1040px ) {
+	#mw-wrapper {
+		display: flex;
+		flex-flow: row wrap;
+		align-items: flex-start;
+		justify-content: center;
+		padding-top: 14px;
+	}
+
+	// The fixed vignette is sized to the visible screen, which jumps as phone browsers
+	// show and hide their address bar, so it is only used on large screens
+	#mw-wrapper::after {
+		display: none;
+	}
+
+	// Both menus sit above the scroll, each full width, with their links in wrapped rows
+	.mh-panel {
+		position: relative;
+		top: auto;
+		left: auto;
+		right: auto;
+		order: -1;
+		flex: 0 0 auto;
+		width: ~"min( 600px, 94% )";
+		max-width: none;
+		max-height: none;
+		margin: 0 0 6px;
+		padding: 4px 6px;
+		overflow: visible;
+	}
+
+	#mw-site-navigation,
+	#mw-related-navigation {
+		left: auto;
+		right: auto;
+	}
+
+	#mw-related-navigation {
+		order: -1;
+		margin: 0 0 18px;
+	}
+
+	.mh-panel ul {
+		display: flex;
+		flex-flow: row wrap;
+		justify-content: center;
+		gap: 0 18px;
+	}
+
+	.mh-panel h3,
+	.mh-panel .mw-portlet > h3 {
+		margin: 8px 0 2px;
+		font-size: 1.05rem;
+	}
+
+	.mh-panel a,
+	.mh-panel .mh-theme-btn {
+		padding: 2px 0;
+		font-size: 1.1rem;
+	}
+
+	.mh-panel .mh-theme-btn {
+		padding: 2px 11px;
+	}
+
+	#mw-content-container {
+		order: 0;
+		flex: 0 0 auto;
+		width: ~"min( 780px, calc( 100vw - 140px ) )";
+		margin-top: 8px;
+	}
+
+	.mh-rod {
+		width: 66px;
+		height: 54px;
+		margin-top: -27px;
+	}
+
+	.mh-rod-l {
+		left: -58px;
+	}
+
+	.mh-rod-r {
+		right: -58px;
+	}
+
+	#mw-content-block {
+		padding: 100px 22px 110px;
+	}
+
+	.mh-rug {
+		left: -30%;
+		top: 1000px;
+	}
+
+	.mh-spill,
+	.mh-slip,
+	.mh-quill,
+	.mh-ball {
+		display: none;
+	}
+}
+
+@media ( max-width: 560px ) {
+	#mw-content-container {
+		width: calc( 100vw - 96px );
+	}
+
+	.mh-rod {
+		width: 50px;
+		height: 41px;
+		margin-top: -20px;
+	}
+
+	.mh-rod-l {
+		left: -42px;
+	}
+
+	.mh-rod-r {
+		right: -42px;
+	}
+
+	#mw-content-block {
+		padding-left: 14px;
+		padding-right: 14px;
+	}
+}
+
+/* ---------- Accessibility fallbacks ---------- */
+@media ( forced-colors: active ) {
+	.mh-panel a,
+	.mh-panel h3 {
+		-webkit-text-stroke: 0;
+		filter: none;
+		color: LinkText;
+	}
+
+	.mh-panel h3 {
+		color: CanvasText;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	* {
+		scroll-behavior: auto !important;
+		transition: none !important;
+	}
+}

@@ -1,0 +1,34 @@
+{
+	"@metadata": {
+		"authors": [
+			"Based on the Timeless skin by Isarra"
+		]
+	},
+	"skinname-magichomework": "MagicHomework",
+	"magichomework-desc": "A long roll of parchment lying on the floor of a common room, with floating, glowing menus and four colour themes. Based on the Timeless skin.",
+	"magichomework-anonymous": "Anonymous",
+	"magichomework-loggedinas": "Logged in as '''$1'''",
+	"magichomework-notloggedin": "Not logged in",
+	"magichomework-userpage": "{{GENDER:$1|User}} page",
+	"magichomework-talkpage": "{{GENDER:$1|User}} talk",
+	"magichomework-pagelog": "Page logs",
+	"magichomework-more": "More",
+	"magichomework-sitetools": "Wiki tools",
+	"magichomework-pageactions": "Page tools",
+	"magichomework-userpagetools": "User page tools",
+	"magichomework-action-addsection": "New topic",
+	"magichomework-view-view": "Read",
+	"magichomework-pagemisc": "More",
+	"magichomework-namespaces": "Namespaces",
+	"magichomework-pagetools": "Page actions",
+	"magichomework-languages": "Languages",
+	"magichomework-projects": "Other projects",
+	"magichomework-sitetitle": "{{int:Sitetitle}}",
+	"magichomework-view-history": "History",
+	"magichomework-action-undelete": "Undelete {{PLURAL:$1|one edit|$1 edits}}",
+	"magichomework-theme": "Theme",
+	"magichomework-theme-red": "Red & Gold",
+	"magichomework-theme-yellow": "Yellow & Black",
+	"magichomework-theme-blue": "Blue & Silver",
+	"magichomework-theme-green": "Green & Silver"
+}

@@ -1,0 +1,21 @@
+/* OOUI widgets (Special pages, Preferences, VisualEditor's dialogs) keep their own look,
+ * but lose the parchment's handwriting and ink glow so they stay legible. */
+#content .oo-ui-widget,
+#content .oo-ui-fieldLayout-header,
+#content .oo-ui-labelElement-label,
+#content .oo-ui-buttonElement-button,
+#content .oo-ui-inputWidget-input {
+	font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+	letter-spacing: 0;
+	text-shadow: none;
+}
+
+#content .oo-ui-fieldsetLayout-header .oo-ui-labelElement-label {
+	font-family: 'MH Caveat', cursive;
+	font-size: 1.6rem;
+	font-weight: 700;
+}
+
+.oo-ui-tabSelectWidget .oo-ui-tabOptionWidget {
+	font-size: 0.9em;
+}

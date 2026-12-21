@@ -1,0 +1,65 @@
+/* Print: plain paper, no floor, no decoration */
+html,
+body,
+#mw-wrapper {
+	background: #fff !important;
+	color: #000;
+}
+
+#mw-wrapper {
+	padding: 0;
+	overflow: visible;
+}
+
+#mw-wrapper::after,
+#mh-decor,
+.mh-roll,
+.mh-panel,
+#mw-page-header-links,
+.mw-editsection,
+.mw-indicators {
+	display: none !important;
+}
+
+#mw-content-container {
+	width: auto;
+	filter: none;
+}
+
+#mw-content-block {
+	margin: 0;
+	padding: 0;
+	background: none;
+	box-shadow: none;
+	-webkit-mask-image: none;
+	mask-image: none;
+}
+
+#content,
+#firstHeading {
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: 12pt;
+	line-height: 1.4;
+	color: #000;
+	text-shadow: none;
+	transform: none;
+}
+
+#firstHeading {
+	font-size: 22pt;
+}
+
+#bodyContent p,
+#bodyContent h2 {
+	transform: none;
+}
+
+#content a {
+	color: #000;
+	text-decoration: underline;
+}
+
+a.external::after {
+	content: ' (' attr( href ) ')';
+	font-size: 80%;
+}
