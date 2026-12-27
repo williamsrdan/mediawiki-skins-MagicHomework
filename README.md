@@ -69,4 +69,4 @@ The themes are CSS classes on the `<html>` element: `mh-theme-red`, `mh-theme-ye
 - Layout and PHP template derived from the [Timeless](https://www.mediawiki.org/wiki/Skin:Timeless) skin
   (GPL-2.0-or-later) by Isarra Yos and contributors.
 - Fonts: Caveat, Cinzel Decorative and Fondamento, SIL Open Font License 1.1.
-- Skin by WRD, built with Claude (Anthropic).
+- Skin by WilliamsRDan, built with Claude (Anthropic).
